@@ -1,0 +1,272 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #e8d5c7;
+    color: #35191a;
+    font-family: "Playfair Display", serif;
+}
+
+.gift-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #d9cbb8;
+    text-align: center;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.gift-screen h1 {
+    font-family: "Great Vibes", cursive;
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.gift-screen p {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.gift-box {
+    position: relative;
+    width: 150px;
+    height: 130px;
+    margin: 65px 0 35px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.gift-base {
+    position: absolute;
+    width: 130px;
+    height: 90px;
+    bottom: 0;
+    left: 10px;
+    background: #633b3b;
+    border-radius: 4px;
+}
+
+.gift-lid {
+    position: absolute;
+    width: 150px;
+    height: 28px;
+    left: 0;
+    top: 10px;
+    background: #824f4f;
+    border-radius: 5px;
+    z-index: 2;
+    transition: transform .7s ease;
+}
+
+.gift-ribbon {
+    position: absolute;
+    height: 118px;
+    width: 22px;
+    left: 64px;
+    bottom: 0;
+    background: #e8d5c7;
+    z-index: 3;
+}
+
+.gift-box.open .gift-lid {
+    transform: translateY(-75px) rotate(-15deg);
+}
+
+.open-text {
+    font-size: 12px !important;
+    letter-spacing: 4px !important;
+}
+
+.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.main-content {
+    display: none;
+    padding: 35px 20px 70px;
+}
+
+.main-content.visible {
+    display: block;
+}
+
+.music-player {
+    max-width: 540px;
+    margin: 0 auto 60px;
+    padding: 17px 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #572323;
+    color: #fff5e9;
+    border-radius: 50px;
+}
+
+.music-player button {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #fff5e9;
+    color: #572323;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+}
+
+.music-info span {
+    font-size: 11px;
+    opacity: .8;
+}
+
+.music-info strong {
+    font-size: 16px;
+}
+
+.music-info small {
+    font-size: 12px;
+}
+
+.music-heart {
+    font-size: 27px;
+}
+
+.letter-section {
+    max-width: 900px;
+    margin: auto;
+}
+
+.letter-paper {
+    position: relative;
+    background: #fff9f0;
+    padding: 85px 65px;
+    box-shadow: 0 8px 30px #633b3b18;
+    transform: rotate(-.5deg);
+}
+
+.letter-tape {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 150px;
+    height: 35px;
+    background: #c99b8070;
+}
+
+.letter-paper h2 {
+    font-family: "DM Serif Display", serif;
+    font-size: 38px;
+    margin-bottom: 35px;
+}
+
+.letter-content p {
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.signature {
+    font-family: "Great Vibes", cursive;
+    font-size: 35px;
+    margin-top: 35px;
+}
+
+.letter-decoration {
+    width: 65px;
+    display: block;
+    margin: 25px auto 0;
+}
+
+.scrapbook {
+    max-width: 1000px;
+    margin: 100px auto 0;
+    text-align: center;
+}
+
+.scrapbook h2 {
+    font-family: "DM Serif Display", serif;
+    font-size: 35px;
+}
+
+.scrapbook > p {
+    margin-top: 10px;
+    margin-bottom: 45px;
+}
+
+.photo-wall {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    align-items: center;
+}
+
+.polaroid {
+    position: relative;
+    padding: 12px 12px 35px;
+    background: #fffaf1;
+    box-shadow: 0 5px 15px #35191a20;
+    transform: rotate(-3deg);
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(4deg);
+}
+
+.polaroid img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.scrapbook-ending {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 80px;
+}
+
+.scrapbook-ending span {
+    width: 65px;
+    height: 1px;
+    background: #633b3b;
+}
+
+.scrapbook-ending h3 {
+    font-family: "Great Vibes", cursive;
+    font-size: 45px;
+}
+
+@media (max-width: 650px) {
+    .letter-paper {
+        padding: 55px 25px;
+    }
+
+    .letter-paper h2 {
+        font-size: 30px;
+    }
+
+    .letter-content p {
+        font-size: 14px;
+    }
+
+    .photo-wall {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
